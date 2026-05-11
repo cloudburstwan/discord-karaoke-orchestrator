@@ -15,6 +15,9 @@ Thumbs.db
 # IntelliJ based IDEs
 .idea
 
+# VSCode based IDEs
+.vscode
+
 # Env
 .env
 .env.*
