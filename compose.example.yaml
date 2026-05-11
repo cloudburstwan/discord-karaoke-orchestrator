@@ -1,0 +1,48 @@
+name: neuro-discord-karaoke
+
+services:
+  backend:
+    build: backend/.
+    restart: unless-stopped
+    networks:
+      - internal
+    environment:
+      DISCORD_TOKEN:
+      QUEUE_CHANNEL_ID:
+      STAGE_CHANNEL_ID:
+#    depends_on:
+#      - postgres
+  frontend:
+    build: .
+    hostname: "swarm-tm"
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - external
+      - internal
+    depends_on:
+      - backend
+#  postgres:
+#    image: "postgres:latest"
+#    restart: unless-stopped
+#    networks:
+#      - internal
+#    environment:
+      # It is highly recommended that you change at least the username and password
+#      POSTGRES_USER: postgres
+#      POSTGRES_PASSWORD: postgres
+#      POSTGRES_DB: tm
+#    volumes:
+#      - db_data:/var/lib/postgresql
+
+volumes:
+  db_data:
+
+networks:
+  external:
+    driver: bridge
+  internal:
+    driver: bridge
+    internal: true
