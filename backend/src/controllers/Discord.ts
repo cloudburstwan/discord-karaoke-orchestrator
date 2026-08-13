@@ -2,7 +2,7 @@ import {
     type BaseGuildVoiceChannel,
     Client, type DMChannel, type GuildTextBasedChannel,
     type Message, type MessageCreateOptions, MessageFlagsBitField, type MessagePayload,
-    type PartialMessage, Snowflake, type StageChannel, type TextBasedChannel,
+    type PartialMessage, type Snowflake, type StageChannel, type TextBasedChannel,
     type User as DiscordUser
 } from "discord.js";
 import KaraokeItem, {type User} from "../types/KaraokeItem.ts";
