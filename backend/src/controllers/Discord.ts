@@ -209,9 +209,9 @@ export default class DiscordController {
 
         // New "next". Try to DM user. Fallback to the stage channel on failure.
         try {
-            await this.send(queue[0].user.id, `Hey! You're up next for Neurocord Karaoke! Here's the message you gave us when you queued up:\n> ${queue[0].content.replaceAll('\n', '\n> ')}\n\nPlease ensure you are ready to sing by the time you are called to stage!\nAlso remember to disable Noise Suppression and set your microphone sensitivity in Discord to the lowest possible.\n\nIf you require more time, let the karaoke host know and they'll give you as much time as you need (by letting others sing before you).`);
+            await this.send(queue[0].user.id, `Hey! You're up next for ${process.env.NAME}! Here's the message you gave us when you queued up:\n> ${queue[0].content.replaceAll('\n', '\n> ')}\n\nPlease ensure you are ready to sing by the time you are called to stage!\nAlso remember to disable Noise Suppression and set your microphone sensitivity in Discord to the lowest possible.\n\nIf you require more time, let the karaoke host know and they'll give you as much time as you need (by letting others sing before you).`);
         } catch {
-            await this.send('stage', `Hey <@${queue[0].user.id}>! You're up next for Neurocord Karaoke! Here's the message you gave us when you queued up:\n> ${queue[0].content.replaceAll('\n', '\n> ')}\n\nPlease ensure you are ready to sing by the time you are called to stage!\nAlso remember to disable Noise Suppression and set your microphone sensitivity in Discord to the lowest possible.\n\nIf you require more time, let the karaoke host know and they'll give you as much time as you need (by letting others sing before you).`);
+            await this.send('stage', `Hey <@${queue[0].user.id}>! You're up next for ${process.env.NAME}! Here's the message you gave us when you queued up:\n> ${queue[0].content.replaceAll('\n', '\n> ')}\n\nPlease ensure you are ready to sing by the time you are called to stage!\nAlso remember to disable Noise Suppression and set your microphone sensitivity in Discord to the lowest possible.\n\nIf you require more time, let the karaoke host know and they'll give you as much time as you need (by letting others sing before you).`);
         } finally {
             this.notifiedKaraokeItemIds.push(queue[0].uuid);
         }

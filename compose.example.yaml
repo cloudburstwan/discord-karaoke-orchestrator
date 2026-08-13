@@ -8,6 +8,7 @@ services:
       - internal
     environment:
       DISCORD_TOKEN:
+      NAME:
       QUEUE_CHANNEL_ID:
       STAGE_CHANNEL_ID:
 #    depends_on:
