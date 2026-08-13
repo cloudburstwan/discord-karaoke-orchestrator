@@ -53,9 +53,14 @@ export default class KaraokeController extends EventEmitter {
      * Get the length of the queue.
      */
     public get lengths(): { primary: number, secondary: number } {
+        let normalizedPointer = this.queuePointer + 1;
+        let normalizedPointerForSecondary = 0;
+        if (this.queues.primary.length - normalizedPointer < 0) {
+            normalizedPointerForSecondary = normalizedPointer - (this.queues.primary.length + 1);
+        }
         return {
-            primary: this.queues.primary.length,
-            secondary: this.queues.secondary.length
+            primary: this.queues.primary.length - normalizedPointer < 0 ? 0 : this.queues.primary.length - normalizedPointer,
+            secondary: this.queues.secondary.length - normalizedPointerForSecondary < 0 ? 0 : this.queues.secondary.length - normalizedPointerForSecondary,
         };
     }
 
