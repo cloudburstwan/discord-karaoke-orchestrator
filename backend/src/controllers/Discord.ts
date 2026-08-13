@@ -94,10 +94,11 @@ export default class DiscordController {
         const stageChannel = await this.client.channels.fetch(this.karaokeStageChannelId) as StageChannel;
         const member = await stageChannel.guild.members.fetch(userId);
 
-        if (member.voice.channelId !== stageChannel.id)
+        if (member.voice.channelId === stageChannel.id) {
+            await member.voice.setSuppressed(false);
+        } else {
             throw new ReferenceError('User is not in the stage channel');
-
-        await member.voice.setSuppressed(false);
+        }
     }
 
     private async _onReady() {
@@ -134,7 +135,8 @@ export default class DiscordController {
                     await message.react('🇸');
                     break;
                 case KaraokeQueueAddResult.FAILED_TO_ADD:
-                    await message.react('<a:neuroSadA:1173641665056100392>');
+                    //await message.react('<a:neuroSadA:1173641665056100392>');
+                    await message.react('⛔');
                     break;
             }
         } else {
