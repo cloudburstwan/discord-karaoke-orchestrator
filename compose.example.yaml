@@ -9,8 +9,9 @@ services:
     environment:
       DISCORD_TOKEN:
       NAME:
-      QUEUE_CHANNEL_ID:
+      QUEUE_CHANNEL_ID: 
       STAGE_CHANNEL_ID:
+      REMINDER_CHANNEL_ID: 
 #    depends_on:
 #      - postgres
   frontend:

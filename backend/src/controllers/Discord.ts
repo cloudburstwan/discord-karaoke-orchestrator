@@ -14,6 +14,7 @@ export default class DiscordController {
     private client: Client;
     private karaokeQueueChannelId = process.env.QUEUE_CHANNEL_ID as string;
     private karaokeStageChannelId = process.env.STAGE_CHANNEL_ID as string;
+    private karaokeReminderChannelId = process.env.REMINDER_CHANNEL_ID as string;
     private karaokeController: KaraokeController;
     private queueJoinReminderInterval: NodeJS.Timeout | undefined;
     private notifiedKaraokeItemIds: string[] = [];
@@ -40,7 +41,7 @@ export default class DiscordController {
      * @returns The sent message.
      * @throws ReferenceError If the channel could not be fetched.
      */
-    public async send(channel: "queue" | "stage" | Snowflake, message: string | MessagePayload | MessageCreateOptions): Promise<Message> {
+    public async send(channel: "queue" | "stage" | "reminder" | Snowflake, message: string | MessagePayload | MessageCreateOptions): Promise<Message> {
         let discordChannel: StageChannel | GuildTextBasedChannel | DMChannel | null;
         switch (channel) {
             case "queue":
@@ -48,6 +49,9 @@ export default class DiscordController {
                 break;
             case "stage":
                 discordChannel = await this.client.channels.fetch(this.karaokeStageChannelId) as StageChannel;
+                break;
+            case "reminder":
+                discordChannel = await this.client.channels.fetch(this.karaokeReminderChannelId) as GuildTextBasedChannel;
                 break;
             default:
                 discordChannel = await (await this.client.users.fetch(channel)).createDM(true);
@@ -211,7 +215,7 @@ export default class DiscordController {
         try {
             await this.send(queue[0].user.id, `Hey! You're up next for ${process.env.NAME}! Here's the message you gave us when you queued up:\n> ${queue[0].content.replaceAll('\n', '\n> ')}\n\nPlease ensure you are ready to sing by the time you are called to stage!\nAlso remember to disable Noise Suppression and set your microphone sensitivity in Discord to the lowest possible.\n\nIf you require more time, let the karaoke host know and they'll give you as much time as you need (by letting others sing before you).`);
         } catch {
-            await this.send('stage', `Hey <@${queue[0].user.id}>! You're up next for ${process.env.NAME}! Here's the message you gave us when you queued up:\n> ${queue[0].content.replaceAll('\n', '\n> ')}\n\nPlease ensure you are ready to sing by the time you are called to stage!\nAlso remember to disable Noise Suppression and set your microphone sensitivity in Discord to the lowest possible.\n\nIf you require more time, let the karaoke host know and they'll give you as much time as you need (by letting others sing before you).`);
+            await this.send('reminder', `Hey <@${queue[0].user.id}>! You're up next for ${process.env.NAME}! Here's the message you gave us when you queued up:\n> ${queue[0].content.replaceAll('\n', '\n> ')}\n\nPlease ensure you are ready to sing by the time you are called to stage!\nAlso remember to disable Noise Suppression and set your microphone sensitivity in Discord to the lowest possible.\n\nIf you require more time, let the karaoke host know and they'll give you as much time as you need (by letting others sing before you).`);
         } finally {
             this.notifiedKaraokeItemIds.push(queue[0].uuid);
         }
@@ -221,7 +225,7 @@ export default class DiscordController {
         if (this.karaokeController.queueLockStatus.primary && this.karaokeController.queueLockStatus.secondary)
             return; // Both queues are locked. We can't do anything here.
 
-        await this.send("stage", {
+        await this.send("reminder", {
             components: [ createQueueReminderComponent(this.karaokeQueueChannelId, !this.karaokeController.queueLockStatus.primary) ],
             flags: MessageFlagsBitField.Flags.IsComponentsV2
         });
