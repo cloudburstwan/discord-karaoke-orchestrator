@@ -61,7 +61,7 @@
         </div>
         <ButtonGroup size="md" class="m-2">
             <Button color="success" onclick={progress.bind(null, false)}>Progress to next item</Button>
-            {#if !checkInvite()}
+            {#if !checkInvite() || true}
                 <Button color="primary" disabled>Invite to stage</Button>
             {:else}
                 <Button color="primary" onclick={invite.bind(null)}>Invite to stage</Button>
