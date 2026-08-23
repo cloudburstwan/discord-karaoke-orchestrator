@@ -139,8 +139,7 @@ export default class DiscordController {
                     await message.react('🇸');
                     break;
                 case KaraokeQueueAddResult.FAILED_TO_ADD:
-                    //await message.react('<a:neuroSadA:1173641665056100392>');
-                    await message.react('⛔');
+                    await message.react(message.guildId === "574720535888396288" ? '<a:neuroSadA:1173641665056100392>' : '⛔');
                     break;
             }
         } else {
@@ -152,7 +151,7 @@ export default class DiscordController {
                     hasPrimary = true;
                 switch (result) {
                     case KaraokeQueueAddResult.FAILED_TO_ADD:
-                        await message.react('<a:neuroSadA:1173641665056100392>');
+                        await message.react(message.guildId === "574720535888396288" ? '<a:neuroSadA:1173641665056100392>' : '⛔');
                         break;
                 }
             }
