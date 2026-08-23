@@ -7,7 +7,7 @@
     import QueueLocks from "$lib/components/QueueLocks.svelte";
     import {dev} from "$app/environment";
 
-    const ws = new WebSocket(dev ? 'ws://localhost' : 'ws://localhost/api/');
+    const ws = new WebSocket(dev ? 'ws://localhost' : `${location.protocol == "https" ? "wss" : "ws"}://${location.hostname}/api/`);
     let connected = $state(false);
     let now = $state<KaraokeItem | undefined>(undefined);
     let queue = $state<KaraokeItem[]>([]);
